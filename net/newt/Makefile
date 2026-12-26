@@ -1,6 +1,7 @@
 PORTNAME=	newt
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.22.2
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	RobChaykoski@users.noreply.github.com

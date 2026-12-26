@@ -19,6 +19,12 @@ logfile="/var/log/newt.log"
 pidfile="/var/run/newt.pid"
 procname="%%PREFIX%%/bin/newt"
 
+# Pin newt to package-managed upgrades. Upstream newt 1.22.2 treats
+# NEWT_SYSTEM_SUBSTRATE=CONTAINER as a request to skip its built-in self-update
+# check, which would otherwise download and replace /usr/local/bin/newt outside
+# the FreeBSD package database and OPNsense update integrity controls.
+export NEWT_SYSTEM_SUBSTRATE=CONTAINER
+
 load_rc_config $name
 
 : ${newt_enable:="NO"}
