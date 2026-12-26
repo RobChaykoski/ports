@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# PROVIDE: newt
+# REQUIRE: cleanvar DAEMON NETWORKING
+#
+# Options to configure newt via /etc/rc.conf:
+#
+# newt_enable (bool)	Enable service on boot
+#			Default: NO
+#
+# newt_config (str)	JSON configuration file to use
+#			Default: %%ETCDIR%%/newt.json
+
+. /etc/rc.subr
+
+name="newt"
+rcvar="newt_enable"
+logfile="/var/log/newt.log"
+pidfile="/var/run/newt.pid"
+procname="%%PREFIX%%/bin/newt"
+
+load_rc_config $name
+
+: ${newt_enable:="NO"}
+: ${newt_config:="%%ETCDIR%%/newt.json"}
+
+command="/usr/sbin/daemon"
+command_args="-o ${logfile} -p ${pidfile} -f ${procname} --config-file ${newt_config}"
+
+run_rc_command "$1"

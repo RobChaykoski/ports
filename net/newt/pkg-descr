@@ -1,0 +1,6 @@
+newt is a user-space WireGuard tunnel client and TCP/UDP proxy for Pangolin.
+It registers with a Pangolin controller using a Newt ID and secret, receives
+WireGuard and proxy control messages over WebSocket, and exposes private
+resources without opening inbound ports.
+
+WWW: https://github.com/fosrl/newt
